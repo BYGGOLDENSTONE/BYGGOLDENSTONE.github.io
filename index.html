@@ -399,7 +399,12 @@
       </g>
     </svg>
   </div>
-  <script data-goatcounter="https://goldenstonegames.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- src'de "https:" ŞART, protokolsüz "//gc.zgo.at/..." KULLANMA (GoatCounter'ın kendi
+       örneği öyle veriyor ama hatalı): yerel dosyayı file:// ile açınca protokolsüz adres
+       "file://gc.zgo.at/..." olarak çözülüyor, Windows bunu ağ paylaşımı sanıp SMB ile
+       aramaya çalışıyor ve ~20 sn takılıyor. Ölçüldü 2026-08-14: file:// açılışta
+       protokolsüz 21876 ms, https:// ile 563 ms. Canlı https sitede fark yok. -->
+  <script data-goatcounter="https://goldenstonegames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
     document.addEventListener('click', function (e) {
       var a = e.target.closest('a[data-count]');

@@ -64,6 +64,7 @@ Goldenstone Games'in "tüm linkler tek sayfada" sitesi. Bio'lardaki tek link ala
 
 ## Tıklama sayacı
 - Her dış linkte `data-count="/click-..."` attribute'u var; tıklamalar GoatCounter'a event olarak gider (panel: goldenstonegames.goatcounter.com). Yeni link eklerken `data-count` da ekle.
+- **"Yerelde sayfa 15-20 sn yükleniyor" tuzağı (2026-08-14):** GoatCounter'ın resmî örneği script'i protokolsüz verir (`src="//gc.zgo.at/count.js"`). `file://` ile açınca bu `file://gc.zgo.at/count.js` olarak çözülür, Windows adı ağ paylaşımı sanıp SMB ile aramaya kalkar ve ~20 sn timeout'a düşer. Bu sürede fontlar ve büyük ikonlar da kuyrukta bekler → sayfa yedek fontla ve eksik ikonlarla görünür, sonra birden düzelir. **Performans sorunu DEĞİL, canlı sitede de YOK.** Ölçüm: protokolsüz 21876 ms / `https://` 563 ms / script'siz 464 ms; canlı https site 654-1012 ms. Çözüm: `src` hep `https://` ile yazılır. Aynı tuzak eklenecek her üçüncü parti script için geçerli.
 
 ## Kurallar
 - Sayfada oyun sloganı/rozeti YOK — stüdyo odaklı sade görünüm (kullanıcı kararı, 2026-07-15). **İstisna:** "WISHLIST NOW" butonu slogan değil, kullanıcının açıkça istediği eylem çağrısı (2026-08-14) — silme.

@@ -9,11 +9,16 @@
 <meta property="og:url" content="https://goldenstonegames.com/">
 <meta property="og:title" content="Goldenstone Games — Links">
 <meta property="og:description" content="Trying to be solo indie dev, building TIMBERHEIM. All links: Discord, YouTube, devlogs, socials.">
-<meta property="og:image" content="https://goldenstonegames.com/avatar.png">
+<meta property="og:image" content="https://goldenstonegames.com/avatar.jpg">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://goldenstonegames.com/avatar.png">
+<meta name="twitter:image" content="https://goldenstonegames.com/avatar.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
+<!-- Fontlar inline CSS'ten keşfediliyor ama indirme layout'a kadar başlamıyordu; preload
+     ile erken başlar, yedek fontla görünme süresi kısalır. crossorigin ŞART (aynı origin
+     olsa bile fontlar CORS ile çekilir; atlanırsa dosya iki kez inar). -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/metamorphous-latin.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/alegreyasans-500-latin.woff2" crossorigin>
 <style>
   /* ---- Fontlar (kaynak: stream-console) ----
      size-adjust: her fontun kendi iç ölçüsü farklı (Alegreya %8 küçük, Metamorphous %7 büyük
@@ -311,7 +316,10 @@
 <body>
   <main class="page">
     <header class="hero">
-      <img class="avatar" src="avatar.png" alt="Goldenstone Games avatar" width="110" height="110">
+      <!-- 384px JPEG: ekranda en fazla ~127px görünüyor, 2x/3x ekranlarda bile yeterli.
+           Görsel opak olduğu için JPEG güvenli — daire CSS'teki border-radius ile kesiliyor.
+           fetchpriority=high: sayfanın en büyük görseli, ilk boyamayı bu belirliyor. -->
+      <img class="avatar" src="avatar.jpg" alt="Goldenstone Games avatar" width="384" height="384" fetchpriority="high" decoding="async">
       <h1>Goldenstone Games</h1>
       <p class="tagline">Trying to be solo indie dev.</p>
     </header>

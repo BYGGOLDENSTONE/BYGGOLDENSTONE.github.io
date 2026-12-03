@@ -3,407 +3,198 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Goldenstone Games — Links</title>
-<meta name="description" content="Trying to be solo indie dev, building TIMBERHEIM. All links: Discord, YouTube, devlogs, socials.">
+<title>Goldenstone Games</title>
+<meta name="description" content="Goldenstone Games, a solo indie studio. Making Snip Snip Sheep, a cozy sheep-shearing incremental for PC. All links in one place.">
+<meta name="theme-color" content="#0F0F10">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://goldenstonegames.com/">
-<meta property="og:title" content="Goldenstone Games — Links">
-<meta property="og:description" content="Trying to be solo indie dev, building TIMBERHEIM. All links: Discord, YouTube, devlogs, socials.">
-<meta property="og:image" content="https://goldenstonegames.com/avatar.jpg">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://goldenstonegames.com/avatar.jpg">
+<meta property="og:title" content="Goldenstone Games">
+<meta property="og:description" content="A solo indie studio. Making Snip Snip Sheep, a cozy sheep-shearing incremental for PC.">
+<meta property="og:image" content="https://goldenstonegames.com/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://goldenstonegames.com/og.jpg">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
-<!-- Fontlar inline CSS'ten keşfediliyor ama indirme layout'a kadar başlamıyordu; preload
-     ile erken başlar, yedek fontla görünme süresi kısalır. crossorigin ŞART (aynı origin
-     olsa bile fontlar CORS ile çekilir; atlanırsa dosya iki kez inar). -->
-<link rel="preload" as="font" type="font/woff2" href="fonts/metamorphous-latin.woff2" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="fonts/alegreyasans-500-latin.woff2" crossorigin>
+<!-- Font erken insin diye preload. crossorigin ŞART: aynı origin olsa bile fontlar CORS ile
+     çekilir; atlanırsa dosya iki kez iner. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
 <style>
-  /* ---- Fontlar (kaynak: stream-console) ----
-     size-adjust: her fontun kendi iç ölçüsü farklı (Alegreya %8 küçük, Metamorphous %7 büyük
-     çizer). Değerler fontların gerçek metriklerinden hesaplandı; hedef = Segoe UI
-     (x-yüksekliği 0.50 em / büyük harf yüksekliği 0.70 em). Gövde fontu x-yüksekliğine,
-     başlık fontu (hep BÜYÜK HARF) büyük harf yüksekliğine göre normalize edildi.
-     Böylece font yüklenmeden önce/sonra algılanan boyut sabit kalır. */
+  /* Montserrat (marka fontu, OFL). Değişken font, ağırlık aralığı 500-800'e kısıtlı, latin alt küme. */
   @font-face {
-    font-family: 'Metamorphous'; font-style: normal; font-weight: 400; font-display: swap;
-    size-adjust: 94%;    /* cap 0.747 → 0.70 */
-    src: url(fonts/metamorphous-latin.woff2) format('woff2');
-  }
-  @font-face {
-    font-family: 'Alegreya Sans'; font-style: normal; font-weight: 500; font-display: swap;
-    size-adjust: 108%;   /* x 0.461 → 0.50 */
-    src: url(fonts/alegreyasans-500-latin.woff2) format('woff2');
+    font-family: 'Montserrat'; font-style: normal; font-weight: 500 800; font-display: swap;
+    src: url(fonts/montserrat-latin.woff2) format('woff2');
   }
 
   /* ---- Çözünürlüğe göre ölçekleme ----
-     Sayfadaki bütün ölçüler rem cinsinden; kök font boyutu büyüyünce sayfa tümüyle büyür.
-     Kademeler hem GENİŞLİK hem YÜKSEKLİK şartı ister: geniş ama alçak ekranlarda
-     (ör. 1920x1080, kullanılabilir yükseklik ~940px) büyütmek sayfayı kaydırmaya sokardı. */
+     Bütün ölçüler rem; kök büyüyünce sayfa tümüyle büyür. Kademeler hem GENİŞLİK hem YÜKSEKLİK
+     ister (geniş ama alçak ekranlarda büyütmek kaydırma açardı). Alçak-ekran kademeleri SONRA
+     gelir ki büyütmeleri ezebilsin; dar ekranlarda (mobil) uygulanmaz, orada kaydırma normal. */
   html { font-size: 16px; }
-  @media (min-width: 1400px) and (min-height: 800px)  { html { font-size: 17.5px; } }
-  @media (min-width: 1800px) and (min-height: 1000px) { html { font-size: 19px; } }
-  @media (min-width: 2200px) and (min-height: 1200px) { html { font-size: 22px; } }
-  @media (min-width: 2800px) and (min-height: 1500px) { html { font-size: 24.5px; } }
-  /* Alçak ekranlar (ör. 1366x768 dizüstü, kullanılabilir yükseklik ~660px): tek ekrana
-     sığması için küçülür. Yukarıdaki kademelerden SONRA gelir ki onları ezebilsin.
-     Dar ekranlarda (mobil) uygulanmaz — orada kaydırma zaten normal. */
-  @media (min-width: 781px) and (max-height: 880px) { html { font-size: 15px; } }
-  @media (min-width: 781px) and (max-height: 780px) { html { font-size: 13.5px; } }
-  @media (min-width: 781px) and (max-height: 680px) { html { font-size: 12px; } }
+  @media (min-width: 1400px) and (min-height: 960px)  { html { font-size: 17px; } }
+  @media (min-width: 1800px) and (min-height: 1060px) { html { font-size: 18.5px; } }
+  @media (min-width: 2200px) and (min-height: 1250px) { html { font-size: 22px; } }
+  @media (min-width: 2800px) and (min-height: 1500px) { html { font-size: 25px; } }
+  @media (min-width: 781px) and (max-height: 920px) { html { font-size: 15px; } }
+  @media (min-width: 781px) and (max-height: 840px) { html { font-size: 13.5px; } }
+  @media (min-width: 781px) and (max-height: 760px) { html { font-size: 12px; } }
+  @media (min-width: 781px) and (max-height: 650px) { html { font-size: 11px; } }
 
-  /* ---- Sayfa teması: TIMBERHEIM (buz mavisi + köz turuncusu) ---- */
+  /* ---- Marka: beyaz #FFFFFF, zemin #0F0F10. Gradyan, doku, efekt, altın YOK. ---- */
   :root {
-    --bg: #060b14;
-    --panel: #0c1524;
-    --c1: #7cc7ff;      /* birincil vurgu */
-    --c1-hot: #ff9a3c;
-    --c2: #ff9a3c;      /* ikincil vurgu */
-    --text: #eef6ff;
-    --dim: #8aa3c0;
-    --title-font: 'Metamorphous', 'Segoe UI', serif;
-    --body-font: 'Alegreya Sans', 'Segoe UI', sans-serif;
-    --glow1: rgba(124, 199, 255, 0.5);
-    --glow2: rgba(255, 154, 60, 0.35);
-    --bg-image: radial-gradient(ellipse at 50% -20%, rgba(124, 199, 255, 0.14), transparent 60%),
-                radial-gradient(ellipse at 50% 120%, rgba(255, 154, 60, 0.09), transparent 55%);
+    --bg: #0F0F10;
+    --fg: #FFFFFF;
+    --dim: #9A9AA2;
+    --line: #2A2A2E;
+    --tint: rgba(255, 255, 255, 0.06);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    background-color: var(--bg);
-    background-image: var(--bg-image);
-    color: var(--text);
-    font-family: var(--body-font);
-    /* Satır yükseklikleri her yerde sabit sayı: "normal" fontun kendi metriğinden geldiği için
-       kutu boyları fonta göre oynuyordu. Sabitlenince buton/kart boyu fonttan bağımsız. */
-    line-height: 1.35;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+    font-weight: 500;
+    line-height: 1.4;
     min-height: 100vh;
     display: flex;
     justify-content: center;
-    padding: 1.6rem 1.3rem;
+    padding: 2rem 1.5rem;
+    -webkit-font-smoothing: antialiased;
   }
-  /* margin-block:auto → uzun ekranlarda içerik dikeyde ortalanır; içerik ekrandan uzunsa
-     (mobil) align-items:center'ın aksine üstten kırpmaz. */
-  .page { width: 100%; max-width: 80rem; margin-block: auto; display: flex; flex-direction: column; }
+  /* margin-block:auto → uzun ekranda dikey ortalar; içerik ekrandan uzunsa üstten kırpmaz. */
+  .page { width: 100%; max-width: 34.5rem; margin-block: auto; }
 
-  /* ---- Üst kimlik ---- */
-  .hero { text-align: center; margin-bottom: 1.2rem; }
-  .avatar {
-    width: 5.2rem;
-    height: 5.2rem;
-    border-radius: 50%;
-    margin-bottom: 0.6rem;
-    border: 2px solid var(--c1);
-    box-shadow: 0 0 24px var(--glow1), 0 0 48px var(--glow2);
-  }
-  h1 {
-    font-family: var(--title-font);
-    font-size: 2rem;
-    line-height: 1.2;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--c1);
-    text-shadow: 0 0 18px var(--glow1);
-  }
-  .tagline { color: var(--dim); margin-top: 0.5rem; font-size: 1.02rem; line-height: 1.4; }
+  /* ---- Başlık: dikey logo (inline SVG) ---- */
+  .brand { margin-bottom: 2.4rem; }
+  .brand h1 { line-height: 0; }
+  .lockup { display: block; width: 11.5rem; height: auto; margin: 0 auto; }
 
-  /* ---- Üst blok: Socials (iki sütuna yayılır) | Live Development ---- */
-  .columns { display: grid; grid-template-columns: 2fr 1fr; gap: 1.6rem; align-items: start; }
-  .section {
+  /* Bölüm etiketi: logodaki çizgili GAMES satırının yankısı */
+  .label {
+    display: flex; align-items: center; gap: 0.9rem;
     color: var(--dim);
-    font-size: 0.8rem;
-    line-height: 1.3;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    text-align: center;
-    font-weight: 600;
-    margin-bottom: 0.8rem;
+    font-size: 0.7rem; line-height: 1.2; font-weight: 600;
+    letter-spacing: 0.3em; text-transform: uppercase;
+    margin-bottom: 0.9rem;
   }
+  .label::before, .label::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
-  /* ---- Link butonları ---- */
-  .links { display: flex; flex-direction: column; gap: 0.9rem; }
-  /* Socials 6 link: iki sütun × üç satır → yan sütunla aynı hizada kalır, sayfa kısalır */
-  .links.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
-  .links a {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    background: var(--panel);
-    border: 1px solid color-mix(in srgb, var(--c2) 30%, transparent);
-    border-radius: 0.8rem;
-    padding: 1.15rem 1.3rem;
-    color: var(--text);
+  /* ---- Sosyal linkler: 2 sütun, Discord tam genişlik ---- */
+  .socials { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+  .socials a {
+    display: flex; align-items: center; gap: 0.85rem;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    color: var(--fg);
     text-decoration: none;
-    font-size: 1.16rem;
-    line-height: 1.3;
-    transition: border-color 0.2s, box-shadow 0.2s, transform 0.15s;
+    font-size: 0.98rem; line-height: 1.4; font-weight: 600;
+    transition: border-color 0.15s, background-color 0.15s;
   }
-  .links a:hover {
-    border-color: var(--c2);
-    box-shadow: 0 0 16px color-mix(in srgb, var(--c2) 30%, transparent);
-    transform: translateY(-1px);
-  }
-  .links a.primary { border-color: color-mix(in srgb, var(--c1-hot) 65%, transparent); box-shadow: 0 0 14px color-mix(in srgb, var(--c1-hot) 20%, transparent); }
-  .links a.primary:hover { border-color: var(--c1); box-shadow: 0 0 20px var(--glow1); }
-  .links a .icon { width: 1.8rem; height: 1.8rem; flex-shrink: 0; }
-  .links a .label { flex: 1; text-align: left; }
-  .links a .sub { display: block; color: var(--dim); font-size: 0.84rem; line-height: 1.3; margin-top: 0.18rem; }
+  .socials a.wide { grid-column: 1 / -1; }
+  .socials .icon { width: 1.3rem; height: 1.3rem; flex-shrink: 0; }
+  .socials .name { flex: 1; }
+  .socials .sub { color: var(--dim); font-size: 0.78rem; font-weight: 500; }
 
-  /* ---- Timberheim vitrini: sayfanın alt ortası, ana odak ---- */
-  .showcase { margin-top: 1.5rem; }
+  /* ---- Oyun kartı: kartın tamamı Steam linki ---- */
+  .games { margin-top: 2.2rem; }
   .game {
-    position: relative;
     display: block;
-    max-width: 44rem;
-    margin: 0 auto;
-    text-align: center;
-    border-radius: 0.9rem;
-    padding: 2.1rem 1.6rem 2rem;
-    text-decoration: none;
+    border: 1px solid var(--line);
+    border-radius: 0.6rem;
     overflow: hidden;
+    color: var(--fg);
+    text-decoration: none;
+    transition: border-color 0.15s, background-color 0.15s;
   }
-  div.game { cursor: default; }
-  .gname { display: block; font-size: 3rem; line-height: 1.15; letter-spacing: 0.14em; }
-  .gsub { display: block; margin-top: 0.6rem; font-size: 0.9rem; line-height: 1.3; letter-spacing: 0.06em; }
+  .game img { display: block; width: 100%; height: auto; aspect-ratio: 920 / 430; }
+  .game-body {
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    padding: 1rem 1.2rem 1.05rem;
+  }
+  .game h3 { font-size: 1.15rem; line-height: 1.3; font-weight: 800; letter-spacing: 0.01em; }
+  .game p { color: var(--dim); font-size: 0.8rem; line-height: 1.4; margin-top: 0.15rem; }
   .cta {
-    display: inline-block;
-    margin-top: 1.05rem;
-    padding: 0.68rem 2.1rem;
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--fg);
     border-radius: 999px;
-    font-size: 0.92rem;
-    line-height: 1.4;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-    color: #ffe0bd;
-    border: 1px solid rgba(255, 154, 60, 0.75);
-    background: rgba(255, 154, 60, 0.1);
-    animation: ctaPulse 2.8s ease-in-out infinite;
-    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-  }
-  @keyframes ctaPulse {
-    0%, 100% { box-shadow: 0 0 10px rgba(255, 154, 60, 0.22); }
-    50% { box-shadow: 0 0 22px rgba(255, 154, 60, 0.5); }
+    font-size: 0.7rem; line-height: 1.2; font-weight: 700;
+    letter-spacing: 0.15em; white-space: nowrap;
+    transition: background-color 0.15s, color 0.15s;
   }
 
-  /* TIMBERHEIM — buz mavisi + köz turuncusu, kar */
-  .g-th {
-    background: rgba(7, 13, 24, 0.92);
-    border: 1px dashed rgba(124, 199, 255, 0.35);
-  }
-  .g-th::before {
-    content: ""; position: absolute; left: 8%; right: 8%; bottom: 0; height: 3px; border-radius: 2px;
-    background: linear-gradient(90deg, transparent 0%, #7cc7ff 22%, #b5e0ff 50%, #ff9a3c 78%, transparent 100%);
-    box-shadow: 0 0 12px rgba(124, 199, 255, 0.4);
-  }
-  .g-th::after {
-    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0.28;
-    background-image:
-      radial-gradient(1.5px 1.5px at 12% 22%, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 38% 64%, rgba(255, 255, 255, 0.6) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 61% 18%, rgba(214, 236, 255, 0.7) 50%, transparent 51%),
-      radial-gradient(1px 1px at 79% 51%, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 91% 82%, rgba(214, 236, 255, 0.6) 50%, transparent 51%);
-  }
-  .g-th .gname {
-    font-family: 'Metamorphous', serif; font-weight: 400;
-    color: #fff; text-shadow: 0 0 16px rgba(124, 199, 255, 0.7), 0 0 40px rgba(124, 199, 255, 0.3);
-  }
-  .g-th .gsub { color: #8aa3c0; }
-  a.g-th:hover { border-color: #ff9a3c; box-shadow: 0 0 22px rgba(255, 154, 60, 0.3); }
-  a.g-th:hover .cta { background: rgba(255, 154, 60, 0.9); color: #10131a; box-shadow: 0 0 26px rgba(255, 154, 60, 0.6); }
+  .socials a:hover, .socials a:focus-visible,
+  .game:hover, .game:focus-visible { border-color: var(--fg); background-color: var(--tint); outline: none; }
+  .game:hover .cta, .game:focus-visible .cta { background-color: var(--fg); color: var(--bg); }
 
-  footer { margin-top: 1.3rem; text-align: center; color: var(--dim); font-size: 0.84rem; line-height: 1.45; }
-  footer a { color: var(--c1); text-decoration: none; }
-
-  /* ---- Tema efektleri (sabit katmanlar, tıklamayı engellemez) ---- */
-  /* Kar: iki katman × üçer karo, asal-benzeri boy ve süreler → desen uzun süre tekrarlamaz */
-  #fx-snow {
-    position: fixed; inset: 0; pointer-events: none; z-index: 5; opacity: 0.95;
-    background-image:
-      radial-gradient(2px 2px at 40px 60px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 150px 20px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-      radial-gradient(1px 1px at 90px 180px, rgba(214, 236, 255, 0.6) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 220px 140px, rgba(255, 255, 255, 0.75) 50%, transparent 51%),
-      radial-gradient(2px 2px at 300px 80px, rgba(214, 236, 255, 0.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 250px 300px, rgba(255, 255, 255, 0.55) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 430px 240px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-      radial-gradient(2px 2px at 60px 420px, rgba(214, 236, 255, 0.75) 50%, transparent 51%);
-    background-size: 260px 260px, 260px 260px, 260px 260px, 380px 380px, 380px 380px, 380px 380px, 500px 500px, 500px 500px;
-    animation: snowFallA 17s linear infinite;
-  }
-  #fx-snow::before {
-    content: ""; position: absolute; inset: 0;
-    background-image:
-      radial-gradient(3px 3px at 60px 40px, rgba(255, 255, 255, 0.9) 50%, transparent 51%),
-      radial-gradient(1px 1px at 180px 150px, rgba(214, 236, 255, 0.6) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 280px 60px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 30px 260px, rgba(255, 255, 255, 0.65) 50%, transparent 51%),
-      radial-gradient(2px 2px at 330px 210px, rgba(255, 255, 255, 0.8) 50%, transparent 51%),
-      radial-gradient(1px 1px at 200px 390px, rgba(214, 236, 255, 0.55) 50%, transparent 51%),
-      radial-gradient(1.5px 1.5px at 480px 130px, rgba(255, 255, 255, 0.7) 50%, transparent 51%),
-      radial-gradient(2px 2px at 300px 520px, rgba(214, 236, 255, 0.75) 50%, transparent 51%);
-    background-size: 320px 320px, 320px 320px, 320px 320px, 440px 440px, 440px 440px, 440px 440px, 590px 590px, 590px 590px;
-    animation: snowFallB 27s linear infinite;
-  }
-  @keyframes snowFallA {
-    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-    to   { background-position: 30px 260px, 30px 260px, 30px 260px, -40px 380px, -40px 380px, -40px 380px, 15px 500px, 15px 500px; }
-  }
-  @keyframes snowFallB {
-    from { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0; }
-    to   { background-position: -35px 320px, -35px 320px, -35px 320px, 25px 440px, 25px 440px, 25px 440px, -12px 590px, -12px 590px; }
-  }
-  /* Kamp ateşi: alt ortada titreşen ışık (iki katman, farklı tempo → organik) */
-  #fx-fire {
-    position: fixed; left: 0; right: 0; bottom: 0; height: 46vh;
-    pointer-events: none; z-index: 4; mix-blend-mode: screen;
-  }
-  #fx-fire::before, #fx-fire::after { content: ""; position: absolute; inset: 0; transform-origin: 50% 100%; }
-  #fx-fire::before {
-    background: radial-gradient(ellipse 70% 55% at 50% 108%, rgba(255, 154, 60, 0.42), rgba(255, 154, 60, 0.14) 45%, transparent 72%);
-    animation: fireBreath 5.2s ease-in-out infinite;
-  }
-  #fx-fire::after {
-    background: radial-gradient(ellipse 34% 30% at 50% 106%, rgba(255, 201, 122, 0.5), rgba(255, 120, 40, 0.16) 55%, transparent 75%);
-    animation: fireFlicker 2.3s ease-in-out infinite;
-  }
-  @keyframes fireBreath {
-    0%, 100% { opacity: 0.75; transform: scaleX(1) scaleY(1); }
-    30% { opacity: 0.95; transform: scaleX(1.06) scaleY(1.05); }
-    55% { opacity: 0.7; transform: scaleX(0.97) scaleY(0.99); }
-    78% { opacity: 0.9; transform: scaleX(1.03) scaleY(1.02); }
-  }
-  @keyframes fireFlicker {
-    0%, 100% { opacity: 0.8; transform: scaleX(1) translateY(0); }
-    18% { opacity: 1; transform: scaleX(1.08) translateY(-2px); }
-    37% { opacity: 0.65; transform: scaleX(0.94) translateY(1px); }
-    58% { opacity: 0.95; transform: scaleX(1.04) translateY(-1px); }
-    81% { opacity: 0.7; transform: scaleX(0.98) translateY(0); }
-  }
-  #fx-rune {
-    position: fixed; right: 1.4rem; bottom: 1.1rem; pointer-events: none; z-index: 5;
-    filter: drop-shadow(0 0 10px rgba(124, 199, 255, 0.35));
-  }
-  #fx-rune svg { display: block; width: 7rem; height: 8.2rem; }
-  #fx-rune .runes { animation: runeGlow 3s ease-in-out infinite; }
-  @keyframes runeGlow { 0%, 100% { opacity: 0.75; } 50% { opacity: 1; } }
+  footer { margin-top: 2.2rem; text-align: center; color: var(--dim); font-size: 0.78rem; line-height: 1.6; }
+  footer a { color: var(--fg); text-decoration: none; border-bottom: 1px solid var(--line); transition: border-color 0.15s; }
+  footer a:hover, footer a:focus-visible { border-color: var(--fg); outline: none; }
 
   @media (prefers-reduced-motion: reduce) {
-    #fx-snow, #fx-snow::before, #fx-rune .runes, #fx-fire::before, #fx-fire::after, .cta { animation: none; }
-  }
-
-  /* ---- Orta ekran: Socials iki sütun kalır, sadece oranlar sıkışır ---- */
-  @media (max-width: 1100px) {
-    .columns { grid-template-columns: 1.7fr 1fr; gap: 1.2rem; }
-    .links, .links.two-col { gap: 0.75rem; }
+    * { transition: none !important; }
   }
 
   /* ---- Dar ekran: tek sütun ---- */
-  @media (max-width: 780px) {
-    body { padding: 2rem 1rem; }
-    .columns { grid-template-columns: 1fr; gap: 1.75rem; max-width: 30rem; margin: 0 auto; width: 100%; }
-    .links, .links.two-col { gap: 0.9rem; }
-    .showcase { max-width: 30rem; margin-left: auto; margin-right: auto; width: 100%; }
-    /* vw tabanlı: 360px'lik dar telefonlarda TIMBERHEIM harf aralığıyla birlikte taşmasın */
-    .gname { font-size: clamp(1.55rem, 8.4vw, 2.1rem); }
-    .game { padding: 1.6rem 1.1rem 1.5rem; }
-    #fx-rune { display: none; }
+  @media (max-width: 600px) {
+    body { padding: 2.5rem 1.25rem; }
+    .socials { grid-template-columns: 1fr; }
+    .game-body { flex-direction: column; align-items: flex-start; gap: 0.9rem; }
   }
 </style>
 </head>
 <body>
   <main class="page">
-    <header class="hero">
-      <!-- 384px JPEG: ekranda en fazla ~127px görünüyor, 2x/3x ekranlarda bile yeterli.
-           Görsel opak olduğu için JPEG güvenli — daire CSS'teki border-radius ile kesiliyor.
-           fetchpriority=high: sayfanın en büyük görseli, ilk boyamayı bu belirliyor. -->
-      <img class="avatar" src="avatar.jpg" alt="Goldenstone Games avatar" width="384" height="384" fetchpriority="high" decoding="async">
-      <h1>Goldenstone Games</h1>
-      <p class="tagline">Trying to be solo indie dev.</p>
+    <header class="brand">
+      <h1><svg class="lockup" role="img" aria-label="Goldenstone Games" viewBox="0 0 1000 472.99" width="1000" height="472.99" xmlns="http://www.w3.org/2000/svg"><title>Goldenstone Games</title><path d="M503.37 166.08H492.02V253.33H455.13L450.52 229.21Q439.88 241.63 423.39 249.25Q406.89 256.88 384.55 256.88Q335.95 256.88 307.4 223.18Q278.85 189.49 278.85 139.83Q278.85 90.17 309 54.7Q339.14 19.23 397.67 19.23Q425.69 19.23 448.57 27.39Q471.45 35.55 482.8 46.9L489.18 96.91L450.87 100.46L444.49 73.5Q435.27 67.47 421.26 64.28Q407.25 61.09 395.54 61.09Q367.17 61.09 348.54 80.24Q329.92 99.39 329.92 139.12Q329.92 177.43 347.48 196.22Q365.04 215.02 393.06 215.02Q416.47 215.02 430.3 202.61Q444.14 190.19 444.14 167.49V166.08H399.09V125.99H503.37ZM721.15 166.08H709.8V253.33H672.91L668.3 229.21Q657.66 241.63 641.17 249.25Q624.68 256.88 602.33 256.88Q553.74 256.88 525.18 223.18Q496.63 189.49 496.63 139.83Q496.63 90.17 526.78 54.7Q556.93 19.23 615.45 19.23Q643.48 19.23 666.35 27.39Q689.23 35.55 700.58 46.9L706.97 96.91L668.66 100.46L662.27 73.5Q653.05 67.47 639.04 64.28Q625.03 61.09 613.33 61.09Q584.95 61.09 566.33 80.24Q547.71 99.39 547.71 139.12Q547.71 177.43 565.26 196.22Q582.82 215.02 610.84 215.02Q634.25 215.02 648.09 202.61Q661.92 190.19 661.92 167.49V166.08H616.87V125.99H721.15ZM60.22 391.15Q51.32 391.15 43.83 388.33Q36.34 385.52 30.83 380.33Q25.32 375.15 22.28 368.08Q19.23 361.02 19.23 352.52Q19.23 344.02 22.28 336.95Q25.32 329.89 30.88 324.7Q36.44 319.52 44.01 316.7Q51.58 313.89 60.65 313.89Q71.1 313.89 79.37 317.38Q87.64 320.86 93.14 327.43L79.71 339.54Q75.91 335.38 71.48 333.31Q67.04 331.24 61.69 331.24Q56.92 331.24 53 332.74Q49.08 334.25 46.29 337.07Q43.49 339.89 41.97 343.78Q40.45 347.67 40.45 352.52Q40.45 357.19 41.97 361.11Q43.49 365.04 46.29 367.88Q49.08 370.72 52.91 372.26Q56.75 373.8 61.44 373.8Q66.15 373.8 70.58 372.25Q75.01 370.7 79.6 366.97L91.41 381.7Q84.98 386.3 76.64 388.72Q68.29 391.15 60.22 391.15ZM91.41 381.7 72.78 379.01V350.93H91.41ZM153.98 391.15Q145.06 391.15 137.49 388.28Q129.91 385.41 124.37 380.19Q118.83 374.97 115.74 367.91Q112.66 360.86 112.66 352.48Q112.66 344.11 115.74 337.1Q118.83 330.1 124.37 324.86Q129.92 319.61 137.48 316.75Q145.04 313.89 153.94 313.89Q162.9 313.89 170.42 316.75Q177.94 319.6 183.48 324.84Q189.02 330.07 192.1 337.08Q195.18 344.1 195.18 352.49Q195.18 360.88 192.1 367.94Q189.02 375 183.48 380.22Q177.94 385.43 170.42 388.29Q162.9 391.15 153.98 391.15ZM153.94 373.8Q158.2 373.8 161.84 372.29Q165.48 370.78 168.2 367.98Q170.93 365.19 172.45 361.27Q173.97 357.35 173.97 352.51Q173.97 347.67 172.45 343.76Q170.93 339.85 168.21 337.06Q165.48 334.26 161.84 332.75Q158.21 331.24 153.94 331.24Q149.68 331.24 146.03 332.75Q142.38 334.26 139.65 337.06Q136.92 339.86 135.4 343.77Q133.88 347.68 133.88 352.51Q133.88 357.33 135.4 361.25Q136.91 365.18 139.64 367.98Q142.37 370.79 146.02 372.3Q149.67 373.8 153.94 373.8ZM217.99 389.68V315.36H239.03V373.02H274.45V389.68ZM289.65 389.68V315.36H324.8Q337.09 315.36 346.42 319.92Q355.76 324.48 361 332.78Q366.24 341.08 366.24 352.52Q366.24 363.89 361 372.22Q355.76 380.55 346.42 385.12Q337.09 389.68 324.8 389.68ZM310.69 372.94H323.87Q330.27 372.94 335 370.51Q339.74 368.08 342.38 363.48Q345.03 358.87 345.03 352.52Q345.03 346.06 342.38 341.51Q339.74 336.95 335 334.52Q330.27 332.09 323.87 332.09H310.69ZM389.03 389.68V315.36H447.23V331.65H409.77V373.38H448.64V389.68ZM408.3 359.79V344.15H442.81V359.79ZM472.05 389.68V315.36H489.36L530.28 364.87H522.11V315.36H542.71V389.68H525.41L484.48 340.17H492.65V389.68ZM595.34 391.15Q586.22 391.15 577.78 388.89Q569.34 386.64 564.04 383.04L570.96 367.48Q575.97 370.72 582.51 372.75Q589.06 374.77 595.48 374.77Q599.88 374.77 602.5 374.01Q605.11 373.25 606.33 371.89Q607.55 370.53 607.55 368.73Q607.55 366.21 605.25 364.73Q602.96 363.25 599.21 362.29Q595.47 361.33 590.98 360.38Q586.5 359.43 581.98 357.96Q577.45 356.49 573.71 354.09Q569.96 351.7 567.67 347.79Q565.37 343.87 565.37 337.93Q565.37 331.32 569.02 325.87Q572.66 320.42 579.98 317.16Q587.3 313.89 598.3 313.89Q605.55 313.89 612.61 315.52Q619.67 317.14 625.18 320.4L618.76 335.92Q613.44 333.06 608.24 331.66Q603.04 330.27 598.12 330.27Q593.79 330.27 591.14 331.17Q588.49 332.07 587.32 333.56Q586.16 335.05 586.16 336.88Q586.16 339.32 588.45 340.76Q590.75 342.21 594.49 343.12Q598.24 344.02 602.76 344.96Q607.28 345.89 611.77 347.34Q616.25 348.8 620 351.17Q623.74 353.55 626.04 357.43Q628.33 361.3 628.33 367.14Q628.33 373.64 624.67 379.09Q621.01 384.54 613.71 387.84Q606.41 391.15 595.34 391.15ZM662.23 389.68V332.02H639.45V315.36H706.06V332.02H683.27V389.68ZM759.9 391.15Q750.97 391.15 743.4 388.28Q735.83 385.41 730.28 380.19Q724.74 374.97 721.66 367.91Q718.57 360.86 718.57 352.48Q718.57 344.11 721.66 337.1Q724.74 330.1 730.29 324.86Q735.84 319.61 743.39 316.75Q750.95 313.89 759.85 313.89Q768.82 313.89 776.33 316.75Q783.85 319.6 789.39 324.84Q794.93 330.07 798.01 337.08Q801.1 344.1 801.1 352.49Q801.1 360.88 798.01 367.94Q794.93 375 789.39 380.22Q783.85 385.43 776.33 388.29Q768.82 391.15 759.9 391.15ZM759.85 373.8Q764.11 373.8 767.75 372.29Q771.39 370.78 774.11 367.98Q776.84 365.19 778.36 361.27Q779.88 357.35 779.88 352.51Q779.88 347.67 778.36 343.76Q776.85 339.85 774.12 337.06Q771.39 334.26 767.76 332.75Q764.12 331.24 759.85 331.24Q755.59 331.24 751.94 332.75Q748.29 334.26 745.56 337.06Q742.83 339.86 741.31 343.77Q739.79 347.68 739.79 352.51Q739.79 357.33 741.31 361.25Q742.83 365.18 745.56 367.98Q748.29 370.79 751.93 372.3Q755.58 373.8 759.85 373.8ZM823.9 389.68V315.36H841.2L882.13 364.87H873.96V315.36H894.56V389.68H877.25L836.33 340.17H844.5V389.68ZM921.15 389.68V315.36H979.36V331.65H941.9V373.38H980.77V389.68ZM940.43 359.79V344.15H974.94V359.79ZM390.2 453.76Q386.72 453.76 383.78 452.63Q380.84 451.5 378.67 449.43Q376.5 447.35 375.3 444.55Q374.1 441.74 374.1 438.39Q374.1 435.05 375.3 432.24Q376.5 429.44 378.69 427.36Q380.88 425.29 383.83 424.16Q386.77 423.02 390.3 423.02Q394.08 423.02 397.13 424.26Q400.18 425.49 402.3 427.9L398.79 431.31Q397.04 429.54 395.01 428.7Q392.97 427.87 390.56 427.87Q388.18 427.87 386.19 428.64Q384.19 429.42 382.73 430.83Q381.27 432.24 380.48 434.16Q379.69 436.08 379.69 438.39Q379.69 440.65 380.48 442.58Q381.27 444.51 382.73 445.94Q384.19 447.36 386.16 448.14Q388.14 448.92 390.5 448.92Q392.73 448.92 394.8 448.21Q396.87 447.5 398.74 445.83L401.89 449.96Q399.56 451.83 396.47 452.8Q393.38 453.76 390.2 453.76ZM401.89 449.96 396.67 449.24V438.07H401.89ZM428.47 453.34 441.91 423.45H447.39L460.86 453.34H455.05L443.51 426.41H445.73L434.18 453.34ZM434.68 446.42 436.16 442.06H452.29L453.81 446.42ZM488.19 453.34V423.45H492.75L505.82 445.27H503.4L516.28 423.45H520.85L520.9 453.34H515.62L515.57 431.71H516.69L505.77 449.94H503.26L492.19 431.71H493.46V453.34ZM552.45 453.34V423.45H574.26V428.11H557.97V448.68H574.85V453.34ZM557.55 440.43V435.89H572.44V440.43ZM613.8 453.76Q610.3 453.76 607.1 452.76Q603.89 451.76 602 450.17L603.95 445.87Q605.75 447.3 608.39 448.23Q611.04 449.16 613.81 449.16Q616.16 449.16 617.6 448.65Q619.05 448.15 619.73 447.26Q620.41 446.38 620.41 445.27Q620.41 443.9 619.44 443.08Q618.47 442.26 616.9 441.75Q615.34 441.24 613.44 440.82Q611.54 440.41 609.64 439.83Q607.73 439.25 606.17 438.32Q604.6 437.39 603.63 435.87Q602.66 434.34 602.66 431.95Q602.66 429.51 603.96 427.48Q605.26 425.46 607.92 424.24Q610.59 423.02 614.68 423.02Q617.38 423.02 620.03 423.7Q622.68 424.38 624.66 425.67L622.89 429.99Q620.89 428.77 618.76 428.2Q616.64 427.62 614.64 427.62Q612.37 427.62 610.92 428.18Q609.47 428.73 608.81 429.64Q608.15 430.55 608.15 431.7Q608.15 433.06 609.12 433.88Q610.09 434.7 611.66 435.19Q613.22 435.67 615.12 436.11Q617.03 436.54 618.93 437.1Q620.83 437.66 622.39 438.57Q623.96 439.48 624.93 441Q625.9 442.53 625.9 444.87Q625.9 447.27 624.58 449.3Q623.27 451.32 620.58 452.54Q617.9 453.76 613.8 453.76ZM19.23 436.06H350.28V440.30H19.23ZM649.72 436.06H980.77V440.30H649.72Z" fill="#FFFFFF"/></svg></h1>
     </header>
 
-    <div class="columns">
-      <section>
-        <h2 class="section">Socials</h2>
-        <nav class="links two-col">
-          <a class="primary" target="_blank" rel="noopener" data-count="/click-discord" href="https://discord.gg/Y9uU22UqtH">
-            <img class="icon" src="icons/discord.svg" alt="">
-            <span class="label">Discord<span class="sub">Join the community</span></span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-x" href="https://x.com/GoldenstoneGmes">
-            <img class="icon" src="icons/x.svg" alt="">
-            <span class="label">X / Twitter</span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-youtube" href="https://www.youtube.com/@goldenstonegames">
-            <img class="icon" src="icons/youtube.svg" alt="">
-            <span class="label">YouTube<span class="sub">Devlogs &amp; shorts (English)</span></span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-tiktok" href="https://www.tiktok.com/@goldenstonegamess">
-            <img class="icon" src="icons/tiktok.svg" alt="">
-            <span class="label">TikTok</span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-bluesky" href="https://bsky.app/profile/goldenstonegames.bsky.social">
-            <img class="icon" src="icons/bluesky.svg" alt="">
-            <span class="label">Bluesky<span class="sub">Daily progress</span></span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-instagram" href="https://www.instagram.com/goldenstonegamess/">
-            <img class="icon" src="icons/instagram.svg" alt="">
-            <span class="label">Instagram</span>
-          </a>
-        </nav>
-      </section>
+    <section>
+      <h2 class="label">Socials</h2>
+      <nav class="socials">
+        <a target="_blank" rel="noopener" data-count="/click-youtube" href="https://www.youtube.com/@goldenstonegames">
+          <img class="icon" src="icons/youtube.svg" alt="" width="24" height="24"><span class="name">YouTube</span>
+        </a>
+        <a target="_blank" rel="noopener" data-count="/click-tiktok" href="https://www.tiktok.com/@goldenstonegamess">
+          <img class="icon" src="icons/tiktok.svg" alt="" width="24" height="24"><span class="name">TikTok</span>
+        </a>
+        <a target="_blank" rel="noopener" data-count="/click-instagram" href="https://www.instagram.com/goldenstonegamess/">
+          <img class="icon" src="icons/instagram.svg" alt="" width="24" height="24"><span class="name">Instagram</span>
+        </a>
+        <a target="_blank" rel="noopener" data-count="/click-reddit" href="https://www.reddit.com/user/goldenstonegames/">
+          <img class="icon" src="icons/reddit.svg" alt="" width="24" height="24"><span class="name">Reddit</span>
+        </a>
+        <a class="wide" target="_blank" rel="noopener" data-count="/click-discord" href="https://discord.gg/j9q5NH8sXW">
+          <img class="icon" src="icons/discord.svg" alt="" width="24" height="24"><span class="name">Discord</span><span class="sub">Join the server</span>
+        </a>
+      </nav>
+    </section>
 
-      <section>
-        <h2 class="section">Live Development (Turkish)</h2>
-        <nav class="links">
-          <a target="_blank" rel="noopener" data-count="/click-youtube-live" href="https://www.youtube.com/@burakaltintas0">
-            <img class="icon" src="icons/youtube.svg" alt="">
-            <span class="label">YouTube Live<span class="sub">Watch the game being built</span></span>
-          </a>
-          <a target="_blank" rel="noopener" data-count="/click-kick" href="https://kick.com/burak-altintas">
-            <img class="icon" src="icons/kick.svg" alt="">
-            <span class="label">Kick</span>
-          </a>
-        </nav>
-      </section>
-    </div>
-
-    <section class="showcase">
-      <a class="game g-th" target="_blank" rel="noopener" data-count="/click-timberheim-steam" href="https://store.steampowered.com/app/4674360/Timberheim">
-        <span class="gname">TIMBERHEIM</span>
-        <span class="gsub">In development — wishlist on Steam</span>
-        <span class="cta">WISHLIST NOW</span>
+    <section class="games">
+      <h2 class="label">Games</h2>
+      <a class="game" target="_blank" rel="noopener" data-count="/click-snipsnipsheep-steam" href="https://store.steampowered.com/app/5703780/">
+        <!-- 920x430 JPEG (Steam header kapsülü). Ekranda ~34.5rem ≈ 512-800px görünüyor. -->
+        <img src="snipsnipsheep.jpg" alt="Snip Snip Sheep" width="920" height="430" fetchpriority="high" decoding="async">
+        <div class="game-body">
+          <div>
+            <h3>Snip Snip Sheep</h3>
+            <p>A cozy sheep-shearing incremental for PC.</p>
+          </div>
+          <span class="cta">WISHLIST ON STEAM</span>
+        </div>
       </a>
     </section>
 
-    <footer>Contact: <a data-count="/click-email" href="mailto:goldenstonegames@gmail.com">goldenstonegames@gmail.com</a><br>© 2026 Goldenstone Games</footer>
+    <footer>
+      Contact: <a data-count="/click-email" href="mailto:goldenstonegames@gmail.com">goldenstonegames@gmail.com</a><br>
+      © 2026 Goldenstone Games
+    </footer>
   </main>
-  <div id="fx-snow" aria-hidden="true"></div>
-  <div id="fx-fire" aria-hidden="true"></div>
-  <div id="fx-rune" aria-hidden="true">
-    <svg viewBox="0 0 130 152" width="112" height="131">
-      <defs>
-        <linearGradient id="stoneg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#26374b"/>
-          <stop offset="1" stop-color="#0c1524"/>
-        </linearGradient>
-      </defs>
-      <path d="M65 6 L104 24 L116 72 L100 134 L62 146 L24 130 L14 68 L30 22 Z"
-            fill="url(#stoneg)" stroke="#7cc7ff" stroke-opacity="0.5" stroke-width="2"/>
-      <g class="runes" stroke="#ff9a3c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none">
-        <path d="M40 60 V96 M31 70 L40 60 L49 70"/>
-        <path d="M65 56 V100 M65 56 L78 66 L65 76 M65 76 L78 86 L65 96"/>
-        <path d="M92 60 V96 M106 60 V96 M92 72 L106 84"/>
-      </g>
-    </svg>
-  </div>
-  <!-- src'de "https:" ŞART, protokolsüz "//gc.zgo.at/..." KULLANMA (GoatCounter'ın kendi
-       örneği öyle veriyor ama hatalı): yerel dosyayı file:// ile açınca protokolsüz adres
-       "file://gc.zgo.at/..." olarak çözülüyor, Windows bunu ağ paylaşımı sanıp SMB ile
-       aramaya çalışıyor ve ~20 sn takılıyor. Ölçüldü 2026-08-14: file:// açılışta
-       protokolsüz 21876 ms, https:// ile 563 ms. Canlı https sitede fark yok. -->
+  <!-- src'de "https:" ŞART, protokolsüz "//gc.zgo.at/..." KULLANMA: file:// açılışta Windows bunu
+       ağ paylaşımı sanıp ~20 sn takılıyor (ölçüldü 2026-08-14). -->
   <script data-goatcounter="https://goldenstonegames.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   <script>
     document.addEventListener('click', function (e) {

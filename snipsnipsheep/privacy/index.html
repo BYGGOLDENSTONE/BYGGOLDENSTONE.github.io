@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snip Snip Sheep: play stats and privacy</title>
+<meta name="description" content="What the anonymous play stats in Snip Snip Sheep contain, and what they never contain.">
+<meta name="theme-color" content="#0F0F10">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<style>
+  @font-face {
+    font-family: 'Montserrat'; font-style: normal; font-weight: 500 800; font-display: swap;
+    src: url(../../fonts/montserrat-latin.woff2) format('woff2');
+  }
+  :root { --bg: #0F0F10; --fg: #FFFFFF; --dim: #9A9AA2; --line: #2A2A2E; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--fg); font-family: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
+         font-weight: 500; line-height: 1.6; }
+  .page { max-width: 42rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+  h1 { font-weight: 800; font-size: 1.7rem; line-height: 1.25; margin-bottom: 0.4rem; }
+  .sub { color: var(--dim); margin-bottom: 2rem; }
+  h2 { font-weight: 700; font-size: 0.8rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim);
+       margin: 2.2rem 0 0.8rem; padding-bottom: 0.4rem; border-bottom: 1px solid var(--line); }
+  p, li { margin-bottom: 0.7rem; }
+  ul { padding-left: 1.2rem; }
+  li::marker { color: var(--dim); }
+  a { color: var(--fg); }
+  footer { margin-top: 3rem; color: var(--dim); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Snip Snip Sheep: play stats and privacy</h1>
+  <p class="sub">A short note on the anonymous play stats in the game (demo and full game).</p>
+
+  <h2>Your choice</h2>
+  <p>The first time you start the game, it asks: <em>"Share anonymous play stats?"</em> Nothing is sent before you say
+     Yes. You can change your answer any time in <strong>Settings &gt; Share play stats</strong>. Turning it off deletes
+     the stats still waiting on your PC and the random install number (see below).</p>
+
+  <h2>Why</h2>
+  <p>I make this game on my own. The stats show me where players get stuck, which upgrades feel too dear and which PCs
+     run the game slowly, so I can make it better.</p>
+
+  <h2>What is sent</h2>
+  <ul>
+    <li><strong>Random numbers, not you:</strong> a random install number the game makes on your PC after you say Yes,
+        and a random number for each time you start the game. They are not linked to your name or any account.</li>
+    <li><strong>The game:</strong> its version, the language and your settings (graphics, resolution, window mode,
+        VSync, volumes, damage numbers, screen shake).</li>
+    <li><strong>Your PC:</strong> operating system, graphics card and its memory, graphics API, processor, memory,
+        screen size and refresh rate.</li>
+    <li><strong>What happens in the game:</strong> days played, wool earned, sheep shorn, quilt upgrades bought and when,
+        new kinds of sheep met, kings met and shorn, reaching the demo's end, frame rate per day, where you were when
+        you quit and how long you played.</li>
+  </ul>
+
+  <h2>What is never sent</h2>
+  <ul>
+    <li>No name, Steam ID, Steam account, email or other account.</li>
+    <li>No IP address is stored. The server keeps no request logs.</li>
+    <li>No files from your PC, nothing you type, no screenshots or audio.</li>
+  </ul>
+
+  <h2>Where it goes</h2>
+  <p>To my own small server (stats.goldenstonegames.com, run on Cloudflare). Only I look at the stats, only to improve
+     the game. They are never sold or shared with anyone. If the game cannot reach the server, it keeps a few batches
+     on your PC and tries again at the next start.</p>
+
+  <h2>Questions</h2>
+  <p>Write to me at <a href="mailto:goldenstonegames@gmail.com">goldenstonegames@gmail.com</a>. Because nothing links the
+     stats to you, I cannot find "your" stats, but you can stop sending them at any time in the settings.</p>
+
+  <footer>Last updated 11 December 2026 · <a href="https://goldenstonegames.com/">Goldenstone Games</a></footer>
+</main>
+</body>
+</html>
